@@ -1,15 +1,18 @@
 {
-  "name": "Cosmic Kau Chim",
-  "short_name": "Kau Chim",
-  "description": "Sacred bamboo oracle fortune-telling app with cosmic wealth sequences.",
+  "name": "Scripture Sticks",
+  "short_name": "Scripture Sticks",
+  "description": "Shake to draw a stick and receive an encouraging King James Bible verse with a short Christian reflection.",
   "start_url": "/cosmic/",
   "scope": "/cosmic/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#110101",
-  "theme_color": "#d4af37",
+  "background_color": "#14263f",
+  "theme_color": "#1f3a5f",
   "lang": "en",
-  "categories": ["entertainment", "lifestyle"],
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
   "icons": [
     {
       "src": "/cosmic/icon-192.png",

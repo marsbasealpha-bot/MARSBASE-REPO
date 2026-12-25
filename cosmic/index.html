@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cosmic Kau Chim - Daily Fortunes</title>
-    <meta name="description" content="Experience the sacred Kau Chim oracle. Shake your phone to draw a bamboo fortune stick and reveal your cosmic destiny and wealth sequences.">
-    <meta name="theme-color" content="#d4af37">
+    <title>Scripture Sticks - KJV Bible Verses</title>
+    <meta name="description" content="Shake your phone to draw a stick and receive a King James Bible verse with a short Christian reflection.">
+    <meta name="theme-color" content="#1f3a5f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Kau Chim">
+    <meta name="apple-mobile-web-app-title" content="Scripture Sticks">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/cosmic/manifest.json">
@@ -22,17 +22,18 @@
     <link rel="icon" type="image/png" href="/cosmic/icon-192.png">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Cosmic Kau Chim - Daily Fortunes">
-    <meta property="og:description" content="Draw your sacred bamboo fortune. Shake for destiny.">
+    <meta property="og:title" content="Scripture Sticks - KJV Bible Verses">
+    <meta property="og:description" content="Shake to draw a stick and receive an encouraging King James Bible verse.">
     <meta property="og:image" content="https://marsbase.win/cosmic/icon-512.png">
     <meta property="og:url" content="https://marsbase.win/cosmic/">
     <meta property="og:type" content="website">
 
     <style>
         :root {
-            --gold: #d4af37;
-            --dark-red: #5c0606;
-            --parchment: #f4edd8;
+            --gold: #d9b25a;
+            --dark-red: #1f3a5f;
+            --navy: #1f3a5f;
+            --parchment: #fbf6ea;
             --shadow: rgba(0, 0, 0, 0.4);
         }
 
@@ -45,7 +46,7 @@
         }
 
         body {
-            background: radial-gradient(circle, #2a0202 0%, #110101 100%);
+            background: radial-gradient(circle, #2c4a73 0%, #14263f 100%);
             color: #fff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow: hidden;
@@ -72,6 +73,7 @@
 
         h1 {
             font-size: 1.8rem;
+            font-family: Georgia, "Times New Roman", serif;
             color: var(--gold);
             text-shadow: 0 2px 4px var(--shadow);
             letter-spacing: 2px;
@@ -80,7 +82,7 @@
 
         #status-prompt {
             font-size: 1.1rem;
-            color: #e0cda9;
+            color: #f1e6cc;
             margin-top: 10px;
             min-height: 24px;
             transition: opacity 0.3s;
@@ -92,7 +94,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            background: linear-gradient(135deg, #1a0202, #2a0404);
+            background: linear-gradient(135deg, #14263f, #1f3a5f);
             border-top: 1px solid var(--gold);
             padding: 14px 20px;
             display: flex;
@@ -104,7 +106,7 @@
         }
 
         #install-banner p {
-            color: #e0cda9;
+            color: #f1e6cc;
             font-size: 0.85rem;
             line-height: 1.4;
             flex: 1;
@@ -137,7 +139,7 @@
         #gatekeeper {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(17, 1, 1, 0.95);
+            background: rgba(20, 38, 63, 0.96);
             z-index: 100;
             display: flex;
             flex-direction: column;
@@ -154,7 +156,7 @@
         }
 
         .btn {
-            background: linear-gradient(135deg, #8a0f0f 0%, var(--dark-red) 100%);
+            background: linear-gradient(135deg, #2c4a73 0%, var(--navy) 100%);
             color: var(--gold);
             border: 2px solid var(--gold);
             padding: 15px 40px;
@@ -186,7 +188,7 @@
             position: relative;
             width: 140px;
             height: 240px;
-            background: linear-gradient(90deg, #3a0404 0%, #6e0b0b 30%, #8a1212 50%, #6e0b0b 70%, #3a0404 100%);
+            background: linear-gradient(90deg, #4a2f1b 0%, #7a5230 30%, #94683d 50%, #7a5230 70%, #4a2f1b 100%);
             border-radius: 10px 10px 20px 20px;
             border: 3px solid var(--gold);
             box-shadow: 0 15px 35px rgba(0,0,0,0.7), 0 0 0 0 rgba(212,175,55,0);
@@ -247,7 +249,7 @@
             bottom: 30px;
             width: 10px;
             height: 250px;
-            background: linear-gradient(to right, #bf1515, #e63939, #990f0f);
+            background: linear-gradient(to right, #c9a24a, #f1d98a, #a8842f);
             border: 1px solid var(--gold);
             border-radius: 4px 4px 0 0;
             z-index: 4;
@@ -312,8 +314,8 @@
             border-radius: 4px;
             padding: 35px 25px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.8), inset 0 0 40px rgba(184, 134, 11, 0.2);
-            border-left: 12px solid #8a0f0f;
-            border-right: 12px solid #8a0f0f;
+            border-left: 12px solid var(--navy);
+            border-right: 12px solid var(--navy);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -327,7 +329,7 @@
         }
 
         .scroll-header {
-            border-bottom: 2px dashed rgba(138, 15, 15, 0.3);
+            border-bottom: 2px dashed rgba(31, 58, 95, 0.3);
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
@@ -347,49 +349,54 @@
             padding: 0 10px;
         }
 
-        .lotto-box {
-            background: rgba(138, 15, 15, 0.06);
-            border: 1px solid rgba(138, 15, 15, 0.2);
+        .stick-theme {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8a6a1f;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .scroll-ref {
+            text-align: right;
+            font-weight: bold;
+            color: var(--navy);
+            margin: -20px 10px 24px 0;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .reflection-box {
+            background: rgba(31, 58, 95, 0.06);
+            border: 1px solid rgba(31, 58, 95, 0.2);
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 30px;
+            text-align: left;
         }
 
-        .lotto-title {
+        .reflection-title {
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #777;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: bold;
         }
 
-        .ball-container {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        .reflection-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
         }
 
-        .ball {
-            width: 40px;
-            height: 40px;
-            background: #fff;
-            border: 2px solid var(--dark-red);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            color: var(--dark-red);
-            font-size: 1.05rem;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
-        }
-
-        .ball.special {
-            background: linear-gradient(135deg, #d4af37 0%, #aa800a 100%);
-            color: #fff;
-            border-color: #7a5c00;
+        .kjv-note {
+            font-size: 0.7rem;
+            color: #8a8a8a;
+            margin-top: -18px;
+            margin-bottom: 20px;
+            text-align: right;
         }
     </style>
 </head>
@@ -397,13 +404,13 @@
 
 <div id="app-container">
     <div id="gatekeeper">
-        <p>Welcome to Cosmic Kau Chim. To experience the authentic sacred motion mechanics, this application requires access to your physical hardware's motion tracking components.</p>
+        <p>Welcome to Scripture Sticks. To shake your phone and draw a scripture stick, this app needs access to your device's motion sensor. On a computer, you can press and hold the container instead.</p>
         <button class="btn" id="btn-grant-access" onclick="app.requestSystemAccess()">Grant Access</button>
     </div>
 
     <header>
-        <h1>COSMIC KAU CHIM</h1>
-        <div id="status-prompt">Awakening Oracle...</div>
+        <h1>&#10013; SCRIPTURE STICKS</h1>
+        <div id="status-prompt">Preparing your scripture sticks...</div>
     </header>
 
     <div id="shaker-stage">
@@ -429,25 +436,28 @@
         <div class="scroll-body">
             <div>
                 <div class="scroll-header">
-                    <h2>SACRED SCROLL</h2>
+                    <h2>YOUR SCRIPTURE</h2>
+                    <div class="stick-theme" id="stick-theme"></div>
                 </div>
-                <div class="scroll-content" id="fortune-destiny">
-                    Loading destiny alignment...
+                <div class="scroll-content" id="scripture-text">
+                    Loading scripture...
                 </div>
+                <div class="scroll-ref" id="scripture-ref"></div>
+                <div class="kjv-note">King James Version (KJV)</div>
             </div>
             <div>
-                <div class="lotto-box">
-                    <div class="lotto-title">Cosmic Wealth Sequences</div>
-                    <div class="ball-container" id="lotto-numbers"></div>
+                <div class="reflection-box">
+                    <div class="reflection-title">Reflection</div>
+                    <div class="reflection-text" id="scripture-reflection"></div>
                 </div>
-                <button class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Return Container</button>
+                <button class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Draw Another Stick</button>
             </div>
         </div>
     </div>
 
     <!-- PWA Install Prompt Banner -->
     <div id="install-banner">
-        <p>📲 Add <strong>Kau Chim</strong> to your home screen for instant access.</p>
+        <p>📲 Add <strong>Scripture Sticks</strong> to your home screen for instant access.</p>
         <button class="btn-install" id="btn-install">Install</button>
         <button class="btn-dismiss" id="btn-dismiss" aria-label="Dismiss">✕</button>
     </div>
@@ -521,7 +531,7 @@ class AudioEngine {
 }
 
 // ── Core Application ─────────────────────────────────────────────────────────
-class KauChimApplication {
+class ScriptureSticksApplication {
     constructor() {
         // Motion detection config
         this.historySize = 6;
@@ -542,15 +552,343 @@ class KauChimApplication {
 
         this.audio = new AudioEngine();
 
-        this.fortunes = [
-            "Your path is fully understood by the cosmos. The heavy winds you've recently braved are clearing out dead brush to make room for an undeniable, prosperous expansion. Stand tall.",
-            "A beautiful internal coherence is setting into your days. The universe acknowledges your quiet endurance and is organizing variables right now to surprise you with sudden relief.",
-            "You carry a highly distinct, golden frequency within you that cannot be dimmed by external noise. Trust the timing unfolding; your validation is coming directly from reality.",
-            "Every single step you have taken has cataloged valuable wisdom. You are viewed with immense reverence by the cosmic order. Prepare for a long-delayed doorway to unlock smoothly.",
-            "The celestial tides are shifting in your favour. What felt stagnant is secretly building momentum beneath the surface. Your patience will crystallize into a breakthrough.",
-            "Ancient light recognizes your spirit. The universe does not forget the seeds you have planted in silence. A season of abundant harvest is drawing near — receive it with open hands.",
-            "You are being guided toward alignment. The confusion you have felt is simply the dissolution of what no longer serves. Clear skies and clear purpose are emerging for you now.",
-            "Your energy is rare and magnetic. The cosmos is arranging a constellation of new connections and opportunities, each perfectly calibrated to match your true frequency."
+        this.sticks = [
+            {
+                "theme": "Peace",
+                "ref": "John 14:27",
+                "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
+                "reflection": "Jesus gives a peace the world cannot offer. Rest in Him today; your heart does not have to stay troubled."
+            },
+            {
+                "theme": "Peace",
+                "ref": "Philippians 4:7",
+                "text": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+                "reflection": "God's peace is bigger than anything you can reason out. Let it guard your heart and mind in Christ."
+            },
+            {
+                "theme": "Peace",
+                "ref": "Isaiah 26:3",
+                "text": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+                "reflection": "Keep your thoughts fixed on the Lord. As you trust Him, He keeps you in perfect peace."
+            },
+            {
+                "theme": "Peace",
+                "ref": "Colossians 3:15",
+                "text": "And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.",
+                "reflection": "Let Christ's peace be the referee of your heart, and remember to be thankful."
+            },
+            {
+                "theme": "Peace",
+                "ref": "Numbers 6:26",
+                "text": "The LORD lift up his countenance upon thee, and give thee peace.",
+                "reflection": "The Lord turns His face toward you with kindness. Receive His peace as a gift today."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Isaiah 40:31",
+                "text": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+                "reflection": "Waiting on the Lord is not wasted time. He renews your strength for the road ahead."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Philippians 4:13",
+                "text": "I can do all things through Christ which strengtheneth me.",
+                "reflection": "You are not facing today alone. Christ supplies the strength you need for what He calls you to do."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Psalm 46:1",
+                "text": "God is our refuge and strength, a very present help in trouble.",
+                "reflection": "When trouble comes, God is close and strong. Run to Him; He is a very present help."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Nehemiah 8:10",
+                "text": "Then he said unto them, Go your way, eat the fat, and drink the sweet, and send portions unto them for whom nothing is prepared: for this day is holy unto our Lord: neither be ye sorry; for the joy of the LORD is your strength.",
+                "reflection": "The joy of the Lord is your strength. Let His joy lift you, even on a hard day."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Isaiah 41:10",
+                "text": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.",
+                "reflection": "God is with you. He strengthens, helps, and upholds you, so fear does not get the last word."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Exodus 15:2",
+                "text": "The LORD is my strength and song, and he is become my salvation: he is my God, and I will prepare him an habitation; my father’s God, and I will exalt him.",
+                "reflection": "The Lord is your strength and your song. Praise Him for being your salvation."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Psalm 119:105",
+                "text": "Thy word is a lamp unto my feet, and a light unto my path.",
+                "reflection": "God's Word lights the next step. You may not see the whole road, but you can see enough to walk on."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Proverbs 3:5",
+                "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+                "reflection": "Lean on the Lord more than on your own understanding. He sees what you cannot."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Proverbs 3:6",
+                "text": "In all thy ways acknowledge him, and he shall direct thy paths.",
+                "reflection": "Bring Him into every decision. As you acknowledge Him, He directs your paths."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Psalm 32:8",
+                "text": "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.",
+                "reflection": "God promises to instruct and guide you. Listen for His gentle leading today."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Psalm 37:23",
+                "text": "The steps of a good man are ordered by the LORD: and he delighteth in his way.",
+                "reflection": "Your steps matter to the Lord. He orders the way of those who walk with Him."
+            },
+            {
+                "theme": "Faith",
+                "ref": "Hebrews 11:1",
+                "text": "Now faith is the substance of things hoped for, the evidence of things not seen.",
+                "reflection": "Faith holds on to God's promises before you can see them fulfilled. Keep trusting."
+            },
+            {
+                "theme": "Faith",
+                "ref": "Mark 9:23",
+                "text": "Jesus said unto him, If thou canst believe, all things are possible to him that believeth.",
+                "reflection": "Bring your doubts honestly to Jesus. With Him, what seems impossible is not the end of the story."
+            },
+            {
+                "theme": "Faith",
+                "ref": "2 Corinthians 5:7",
+                "text": "(For we walk by faith, not by sight:)",
+                "reflection": "You walk by faith, not by sight. Trust the Lord even when the way ahead is unclear."
+            },
+            {
+                "theme": "Faith",
+                "ref": "Matthew 17:20",
+                "text": "And Jesus said unto them, Because of your unbelief: for verily I say unto you, If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you.",
+                "reflection": "Even small faith, placed in a great God, matters. Bring Him the little faith you have."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Jeremiah 29:11",
+                "text": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+                "reflection": "The Lord knows His plans for you, plans of peace and hope. Your future is in His hands."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Romans 15:13",
+                "text": "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",
+                "reflection": "The God of hope fills His people with joy and peace. May hope overflow in you through the Holy Spirit."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Psalm 42:11",
+                "text": "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.",
+                "reflection": "Talk to your own soul and point it back to God. You will yet praise Him."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Lamentations 3:23",
+                "text": "They are new every morning: great is thy faithfulness.",
+                "reflection": "God's faithfulness is new every morning. Today comes with fresh mercy."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Hebrews 6:19",
+                "text": "Which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil;",
+                "reflection": "Hope in Christ holds like an anchor. It is sure and steadfast when life feels stormy."
+            },
+            {
+                "theme": "Love",
+                "ref": "John 3:16",
+                "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+                "reflection": "God's love is personal and costly: He gave His Son. Believe in Him and receive everlasting life."
+            },
+            {
+                "theme": "Love",
+                "ref": "1 John 4:19",
+                "text": "We love him, because he first loved us.",
+                "reflection": "Your love for God is a response. He loved you first."
+            },
+            {
+                "theme": "Love",
+                "ref": "1 Corinthians 13:4",
+                "text": "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up,",
+                "reflection": "Love is patient and kind. Ask God to grow that kind of love in you today."
+            },
+            {
+                "theme": "Love",
+                "ref": "1 Corinthians 16:14",
+                "text": "Let all your things be done with charity.",
+                "reflection": "Whatever you do today, let it be done with love."
+            },
+            {
+                "theme": "Love",
+                "ref": "1 John 4:8",
+                "text": "He that loveth not knoweth not God; for God is love.",
+                "reflection": "God is love. Knowing Him means learning to love as He loves."
+            },
+            {
+                "theme": "Wisdom",
+                "ref": "James 1:5",
+                "text": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",
+                "reflection": "If you need wisdom, ask God. He gives generously and does not scold you for asking."
+            },
+            {
+                "theme": "Wisdom",
+                "ref": "Proverbs 9:10",
+                "text": "The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding.",
+                "reflection": "Wisdom begins with reverence for the Lord. Honor Him, and understanding follows."
+            },
+            {
+                "theme": "Wisdom",
+                "ref": "Psalm 111:10",
+                "text": "The fear of the LORD is the beginning of wisdom: a good understanding have all they that do his commandments: his praise endureth for ever.",
+                "reflection": "A good understanding grows in those who do what God commands. His praise endures forever."
+            },
+            {
+                "theme": "Wisdom",
+                "ref": "Proverbs 4:7",
+                "text": "Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding.",
+                "reflection": "Make wisdom a priority. Seek understanding along with everything else you pursue."
+            },
+            {
+                "theme": "Courage",
+                "ref": "Joshua 1:9",
+                "text": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",
+                "reflection": "Be strong and courageous. The Lord your God is with you wherever you go."
+            },
+            {
+                "theme": "Courage",
+                "ref": "Deuteronomy 31:6",
+                "text": "Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.",
+                "reflection": "God goes with you. He will not fail you or forsake you, so take heart."
+            },
+            {
+                "theme": "Courage",
+                "ref": "Psalm 27:1",
+                "text": "The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?",
+                "reflection": "The Lord is your light, salvation, and strength. You do not have to be ruled by fear."
+            },
+            {
+                "theme": "Courage",
+                "ref": "2 Timothy 1:7",
+                "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.",
+                "reflection": "God has not given you a spirit of fear, but of power, love, and a sound mind."
+            },
+            {
+                "theme": "Courage",
+                "ref": "Psalm 56:3",
+                "text": "What time I am afraid, I will trust in thee.",
+                "reflection": "Feeling afraid is human. In that moment, choose to trust Him."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "Matthew 11:28",
+                "text": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+                "reflection": "Jesus invites the weary to come to Him. Bring your burdens; He gives rest."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "Psalm 34:18",
+                "text": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",
+                "reflection": "The Lord draws near to the brokenhearted. Your pain is not hidden from Him."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "Psalm 147:3",
+                "text": "He healeth the broken in heart, and bindeth up their wounds.",
+                "reflection": "God heals broken hearts and binds up wounds. Let Him tend yours."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "2 Corinthians 1:3",
+                "text": "Blessed be God, even the Father of our Lord Jesus Christ, the Father of mercies, and the God of all comfort;",
+                "reflection": "God is the Father of mercies and the God of all comfort. He meets you in every trouble."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "Psalm 23:4",
+                "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.",
+                "reflection": "Even in the darkest valley, you are not alone. The Shepherd is with you, and He comforts you."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "1 Peter 5:7",
+                "text": "Casting all your care upon him; for he careth for you.",
+                "reflection": "Hand your worries to God. He cares for you."
+            },
+            {
+                "theme": "Gratitude",
+                "ref": "1 Thessalonians 5:18",
+                "text": "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.",
+                "reflection": "Give thanks in every circumstance. Gratitude is part of God's will for you in Christ."
+            },
+            {
+                "theme": "Gratitude",
+                "ref": "Psalm 107:1",
+                "text": "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.",
+                "reflection": "Thank the Lord, for He is good. His mercy endures forever."
+            },
+            {
+                "theme": "Gratitude",
+                "ref": "Psalm 100:4",
+                "text": "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+                "reflection": "Come to God with thanksgiving and praise. Bless His name."
+            },
+            {
+                "theme": "Gratitude",
+                "ref": "Psalm 118:24",
+                "text": "This is the day which the LORD hath made; we will rejoice and be glad in it.",
+                "reflection": "This day is the Lord's gift. Rejoice and be glad in it."
+            },
+            {
+                "theme": "Hope",
+                "ref": "Psalm 23:1",
+                "text": "The LORD is my shepherd; I shall not want.",
+                "reflection": "The Lord is your shepherd. In His care, you are not left in want."
+            },
+            {
+                "theme": "Faith",
+                "ref": "Romans 8:28",
+                "text": "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.",
+                "reflection": "God works all things together for good for those who love Him. Trust His purpose."
+            },
+            {
+                "theme": "Peace",
+                "ref": "Psalm 46:10",
+                "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.",
+                "reflection": "Be still and know that He is God. Rest in His rule over all the earth."
+            },
+            {
+                "theme": "Guidance",
+                "ref": "Matthew 6:33",
+                "text": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+                "reflection": "Put God's kingdom first. He knows what you need and cares for you."
+            },
+            {
+                "theme": "Peace",
+                "ref": "John 16:33",
+                "text": "These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
+                "reflection": "Trouble is real, but Jesus has overcome the world. Be of good cheer in Him."
+            },
+            {
+                "theme": "Comfort",
+                "ref": "Isaiah 43:2",
+                "text": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.",
+                "reflection": "Through waters and fire, God promises to be with you. You will not face them alone."
+            },
+            {
+                "theme": "Strength",
+                "ref": "Psalm 121:2",
+                "text": "My help cometh from the LORD, which made heaven and earth.",
+                "reflection": "Your help comes from the Lord, the Maker of heaven and earth."
+            }
         ];
     }
 
@@ -562,7 +900,7 @@ class KauChimApplication {
                 if (status === 'granted') {
                     this.bindMotionDetection();
                 } else {
-                    this.displayUIPrompt("Hold the cylinder to charge.");
+                    this.displayUIPrompt("Press and hold the container to draw.");
                     this.enableHoldFallback();
                 }
             } else {
@@ -573,7 +911,7 @@ class KauChimApplication {
             this.enableHoldFallback();
         } finally {
             document.getElementById('gatekeeper').style.display = 'none';
-            this.displayUIPrompt("Container ready. Shake device.");
+            this.displayUIPrompt("Ready. Shake your device to draw a scripture.");
             this.startChargeLoop();
         }
     }
@@ -591,7 +929,7 @@ class KauChimApplication {
                     }
                     this.applyChargeVisuals();
                     if (this.charge >= 1) {
-                        this.executeOracleSelection();
+                        this.drawScriptureStick();
                         return; // pause loop until reset
                     }
                 }
@@ -633,7 +971,7 @@ class KauChimApplication {
                 this.displayUIPrompt("Don't stop — keep shaking!");
             }
         } else {
-            this.displayUIPrompt("Container ready. Shake device.");
+            this.displayUIPrompt("Ready. Shake your device to draw a scripture.");
         }
     }
 
@@ -690,7 +1028,7 @@ class KauChimApplication {
         }
     }
 
-    executeOracleSelection() {
+    drawScriptureStick() {
         this.isProcessing = true;
         this.lastTrigger = Date.now();
         this.history = [];
@@ -709,42 +1047,23 @@ class KauChimApplication {
 
         const cryptoRoll = (max) => {
             const buf = new Uint32Array(1);
-            window.crypto.getRandomValues(buf);
+            crypto.getRandomValues(buf);
             return (buf[0] % max) + 1;
         };
 
-        const drawLotto = (max, total) => {
-            const set = new Set();
-            while (set.size < total) set.add(cryptoRoll(max));
-            return [...set].sort((a, b) => a - b);
-        };
+        const stick = this.sticks[cryptoRoll(this.sticks.length) - 1];
 
-        const fortuneText = this.fortunes[cryptoRoll(this.fortunes.length) - 1];
-        const primaryNumbers = drawLotto(69, 5);
-        const goldenPowerBall = cryptoRoll(26);
-
-        setTimeout(() => this.renderScroll(fortuneText, primaryNumbers, goldenPowerBall), 1200);
+        setTimeout(() => this.renderScroll(stick), 1200);
     }
 
-    renderScroll(text, mainNumbers, bonusBall) {
-        document.getElementById('fortune-destiny').innerText = text;
-        const numbersContainer = document.getElementById('lotto-numbers');
-        numbersContainer.innerHTML = '';
-
-        mainNumbers.forEach(num => {
-            const node = document.createElement('div');
-            node.className = 'ball';
-            node.innerText = num;
-            numbersContainer.appendChild(node);
-        });
-
-        const specialNode = document.createElement('div');
-        specialNode.className = 'ball special';
-        specialNode.innerText = bonusBall;
-        numbersContainer.appendChild(specialNode);
+    renderScroll(stick) {
+        document.getElementById('stick-theme').innerText = stick.theme;
+        document.getElementById('scripture-text').innerText = '\u201C' + stick.text + '\u201D';
+        document.getElementById('scripture-ref').innerText = '\u2014 ' + stick.ref;
+        document.getElementById('scripture-reflection').innerText = stick.reflection;
 
         document.getElementById('scroll-modal').classList.add('active');
-        this.displayUIPrompt("Destiny revealed.");
+        this.displayUIPrompt("Your scripture is ready.");
     }
 
     resetStage() {
@@ -755,7 +1074,7 @@ class KauChimApplication {
         this.charge = 0;
         this.lastFrameTime = null;
         this.isProcessing = false;
-        this.displayUIPrompt("Container ready. Shake device.");
+        this.displayUIPrompt("Ready. Shake your device to draw a scripture.");
         // Resume charge loop
         this.startChargeLoop();
     }
@@ -765,7 +1084,7 @@ class KauChimApplication {
     }
 }
 
-const app = new KauChimApplication();
+const app = new ScriptureSticksApplication();
 </script>
 </body>
 </html>

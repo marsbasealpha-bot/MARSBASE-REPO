@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cosmic-kau-chim-v1';
+const CACHE_NAME = 'scripture-sticks-v2';
 const ASSETS = [
   '/cosmic/',
   '/cosmic/index.html',
