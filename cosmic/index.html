@@ -518,9 +518,60 @@
         html[dir="rtl"] .scroll-ref, html[dir="rtl"] .kjv-note { text-align: left; margin-right: 0; margin-left: 10px; }
         html[dir="rtl"] .reflection-box { text-align: right; }
         html[dir="rtl"] #btn-lang-switch { right: auto; left: 10px; }
+
+        /* Terms & install gates */
+        .gate-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 38, 63, 0.97);
+            z-index: 500;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        .gate-screen.show { display: flex; }
+        .gate-card {
+            width: 100%;
+            max-width: 340px;
+            background: var(--parchment);
+            color: #2b2b2b;
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        }
+        .gate-card h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+        .gate-card p { font-size: 0.95rem; line-height: 1.55; margin-bottom: 10px; text-align: start; }
+        .gate-card .gate-hint { font-size: 0.85rem; color: #555; background: rgba(217,178,90,0.18); border-radius: 8px; padding: 8px 10px; }
+        .gate-card .btn { margin-top: 10px; padding: 12px 30px; font-size: 1.05rem; }
     </style>
 </head>
 <body>
+
+<div id="terms-gate" class="gate-screen" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="gate-card">
+        <h2 id="terms-title">Terms of Use</h2>
+        <div id="terms-body"></div>
+        <button type="button" class="btn" id="btn-terms-agree" onclick="acceptTerms()">I Agree</button>
+    </div>
+</div>
+<div id="install-gate" class="gate-screen" role="dialog" aria-modal="true" aria-labelledby="install-gate-title">
+    <div class="gate-card">
+        <h2 id="install-gate-title">Install App to Activate Shake</h2>
+        <p id="install-gate-text"></p>
+        <p id="install-gate-hint" class="gate-hint"></p>
+        <button type="button" class="btn" id="btn-install-agree" onclick="installGateClick()">Install App</button>
+    </div>
+</div>
 
 <div id="lang-picker" role="dialog" aria-label="Choose language">
     <h2>&#10013; Scripture Sticks</h2>
@@ -586,8 +637,8 @@
                     <div class="reflection-text" id="scripture-reflection"></div>
                 </div>
                 <div class="result-actions">
-                    <button class="btn btn-share" id="btn-share" onclick="app.shareStick()">&#8599; Share</button>
-                    <button class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Draw Another Stick</button>
+                    <button type="button" class="btn btn-share" id="btn-share" onclick="app.shareStick(event)">&#8599; Share</button>
+                    <button type="button" class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Draw Another Stick</button>
                 </div>
             </div>
         </div>
@@ -604,8 +655,16 @@
 <script>
 // ── Service Worker Registration ──────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+    });
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/cosmic/sw.js')
+        navigator.serviceWorker.register('/cosmic/sw.js?v=6', { updateViaCache: 'none' })
+            .then(reg => reg.update())
             .catch(err => console.warn('SW registration failed:', err));
     });
 }
@@ -773,6 +832,8 @@ class ScriptureSticksApplication {
     }
 
     async requestSystemAccess() {
+        if (!termsAccepted()) { showTerms(() => this.requestSystemAccess()); return; }
+        if (!requireInstall(() => this.requestSystemAccess())) return;
         this.audio.init();
         try {
             if (typeof DeviceMotionEvent?.requestPermission === 'function') {
@@ -875,7 +936,10 @@ class ScriptureSticksApplication {
         const stage = document.getElementById('shaker-stage');
         let holdInterval = null;
 
+        if (this.holdBound) return;
+        this.holdBound = true;
         const startHold = () => {
+            if (!installAgreed()) { if (!this.isProcessing) showInstallGate(null); return; }
             if (this.isProcessing || Date.now() - this.lastTrigger < this.cooldown) return;
             holdInterval = setInterval(() => this.markShaking(18), 140);
         };
@@ -893,6 +957,7 @@ class ScriptureSticksApplication {
     }
 
     evaluateMotionVectors(event) {
+        if (!installAgreed()) return;
         const acc = event.acceleration;
         if (!acc?.x || this.isProcessing || Date.now() - this.lastTrigger < this.cooldown) return;
 
@@ -910,6 +975,12 @@ class ScriptureSticksApplication {
     }
 
     drawScriptureStick() {
+        if (!installAgreed()) {
+            this.charge = 0;
+            this.isActivelyShaking = false;
+            showInstallGate(() => { this.isProcessing = false; this.lastFrameTime = null; this.startChargeLoop(); });
+            return;
+        }
         this.isProcessing = true;
         this.lastTrigger = Date.now();
         this.history = [];
@@ -958,6 +1029,7 @@ class ScriptureSticksApplication {
     }
 
     resetStage() {
+        const wasShared = this.currentStick !== null;
         this.currentStick = null;
         this.resetShareLabel();
         const stickUI = document.getElementById('rising-stick');
@@ -968,6 +1040,19 @@ class ScriptureSticksApplication {
         this.lastFrameTime = null;
         this.isProcessing = false;
         this.setPrompt('ready');
+        if (wasShared && !this.switchingLang && !installAgreed()) {
+            this.isProcessing = true;
+            showInstallGate(() => {
+                this.isProcessing = false;
+                if (!this.accessGranted) {
+                    document.getElementById('gatekeeper').style.display = 'flex';
+                    return;
+                }
+                this.lastFrameTime = null;
+                this.startChargeLoop();
+            });
+            return;
+        }
         // Resume charge loop
         this.startChargeLoop();
     }
@@ -978,24 +1063,20 @@ class ScriptureSticksApplication {
         return arabic + '\u201C' + stick.text + '\u201D\n\u2014 ' + stick.ref + tag + '\n\n' + this.ui.reflection + ': ' + stick.reflection + '\n\nhttps://marsbase.win/cosmic/';
     }
 
-    async shareStick() {
+    shareUrl(stick) {
+        const idx = this.sticks.indexOf(stick) + 1;
+        return 'https://marsbase.win/cosmic/?lang=' + encodeURIComponent(this.lang || 'en') + '&stick=' + idx;
+    }
+
+    async shareStick(event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
         const stick = this.currentStick;
         if (!stick) return;
-        const text = this.shareText(stick);
-        if (typeof navigator.share === 'function') {
-            try {
-                await navigator.share({
-                    title: this.ui.title + ' \u2014 ' + stick.ref,
-                    text: text,
-                    url: 'https://marsbase.win/cosmic/'
-                });
-                return;
-            } catch (err) {
-                if (err && err.name === 'AbortError') return; // user closed the share sheet
-                // other errors fall through to copying
-            }
-        }
-        const copied = await this.copyText(text);
+        // Copy only the direct link to this stick (no native share sheet)
+        const copied = await this.copyText(this.shareUrl(stick));
         if (copied) this.showCopied();
     }
 
@@ -1096,6 +1177,15 @@ class ScriptureSticksApplication {
         this.promptVars = null;
         this.applyLanguageUI();
         document.getElementById('lang-picker').classList.add('hidden');
+        if (!termsAccepted()) {
+            this.isProcessing = true;
+            showTerms(() => this.enterAfterLanguage());
+            return;
+        }
+        this.enterAfterLanguage();
+    }
+
+    enterAfterLanguage() {
         this.isProcessing = false;
         if (this.accessGranted) {
             this.lastFrameTime = null;
@@ -1107,7 +1197,10 @@ class ScriptureSticksApplication {
     }
 
     showPicker() {
+        this.switchingLang = true;
         this.resetStage();
+        this.switchingLang = false;
+        document.getElementById('install-gate').classList.remove('show');
         this.isProcessing = true; // pause drawing while the picker is open
         if (this.rafId) cancelAnimationFrame(this.rafId);
         document.getElementById('gatekeeper').style.display = 'none';
@@ -1120,7 +1213,122 @@ class ScriptureSticksApplication {
     }
 }
 
+
+// ── Terms & Install gates ────────────────────────────────────────────────────
+const GATE_TEXT = {
+    en: { termsTitle: 'Terms of Use', terms: ['Scripture Sticks is provided for personal reflection and inspiration, as is, without warranty of any kind.', 'Scripture texts come from public-domain or referenced editions: the King James Version, the Thai Freedom Bible, the Chinese Union Version, the Indonesian Terjemahan Lama, and the Quran with Pickthall\'s English translation.', 'The creators accept no liability for any use of this app. By continuing, you agree to these terms.'], agree: 'I Agree', installTitle: 'Install App to Activate Shake', installText: 'To activate shake and draw your own stick, please install Scripture Sticks on your device.', installBtn: 'Install App', agreeInstall: 'Agree & Install', iosHint: 'On iPhone or iPad: tap the Share button in Safari, then "Add to Home Screen".', otherHint: 'On a computer: open the browser menu and choose "Install" or "Add to Home screen". Then open the app from your home screen or desktop.' },
+    th: { termsTitle: 'ข้อกำหนดการใช้งาน', terms: ['ไม้พระคัมภีร์จัดทำขึ้นเพื่อการใคร่ครวญและแรงบันดาลใจส่วนตัว ตามสภาพที่เป็นอยู่ โดยไม่มีการรับประกันใดๆ', 'ข้อความพระคัมภีร์มาจากฉบับสาธารณสมบัติหรือฉบับที่อ้างอิง ได้แก่ King James Version, พระคัมภีร์ภาษาไทย ฉบับเสรีภาพ, ฉบับ和合本, Terjemahan Lama และอัลกุรอานพร้อมคำแปลภาษาอังกฤษของพิคธอล', 'ผู้จัดทำไม่รับผิดชอบต่อการใช้งานแอปนี้ การดำเนินการต่อถือว่าคุณยอมรับข้อกำหนดเหล่านี้'], agree: 'ฉันยอมรับ', installTitle: 'ติดตั้งแอปเพื่อเปิดใช้การเขย่า', installText: 'หากต้องการเปิดใช้การเขย่าและจับไม้ด้วยตนเอง กรุณาติดตั้งไม้พระคัมภีร์บนอุปกรณ์ของคุณ', installBtn: 'ติดตั้งแอป', agreeInstall: 'ยอมรับและติดตั้ง', iosHint: 'บน iPhone หรือ iPad: แตะปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"', otherHint: 'บนคอมพิวเตอร์: เปิดเมนูเบราว์เซอร์แล้วเลือก "ติดตั้ง" หรือ "เพิ่มไปยังหน้าจอหลัก" จากนั้นเปิดแอปจากหน้าจอหลักหรือเดสก์ท็อป' },
+    zh: { termsTitle: '使用条款', terms: ['圣经签仅供个人默想和激励之用，按现状提供，不作任何保证。', '经文来自公有领域或注明的版本：钦定本、泰语自由圣经、和合本、印尼 Terjemahan Lama，以及附皮克索尔英文译本的古兰经。', '制作者对本应用的任何使用不承担责任。继续使用即表示您同意这些条款。'], agree: '我同意', installTitle: '安装应用以启用摇动', installText: '要启用摇动并亲自抽签，请将圣经签安装到您的设备上。', installBtn: '安装应用', agreeInstall: '同意并安装', iosHint: '在 iPhone 或 iPad 上：点按 Safari 的分享按钮，然后选择“添加到主屏幕”。', otherHint: '在电脑上：打开浏览器菜单，选择“安装”或“添加到主屏幕”，然后从主屏幕或桌面打开应用。' },
+    id: { termsTitle: 'Ketentuan Penggunaan', terms: ['Tongkat Alkitab disediakan untuk perenungan dan inspirasi pribadi, sebagaimana adanya, tanpa jaminan apa pun.', 'Teks kitab suci berasal dari edisi domain publik atau yang dirujuk: King James Version, Thai Freedom Bible, Chinese Union Version, Terjemahan Lama, dan Al-Qur\'an dengan terjemahan bahasa Inggris Pickthall.', 'Pembuat tidak bertanggung jawab atas penggunaan aplikasi ini. Dengan melanjutkan, Anda menyetujui ketentuan ini.'], agree: 'Saya Setuju', installTitle: 'Pasang Aplikasi untuk Mengaktifkan Goyangan', installText: 'Untuk mengaktifkan goyangan dan menarik tongkat sendiri, silakan pasang Tongkat Alkitab di perangkat Anda.', installBtn: 'Pasang Aplikasi', agreeInstall: 'Setuju & Pasang', iosHint: 'Di iPhone atau iPad: ketuk tombol Bagikan di Safari, lalu "Tambahkan ke Layar Utama".', otherHint: 'Di komputer: buka menu browser dan pilih "Instal" atau "Tambahkan ke layar utama". Lalu buka aplikasi dari layar utama atau desktop.' },
+    islamic: { termsTitle: 'شروط الاستخدام', terms: ['يُقدَّم هذا التطبيق للتأمل والإلهام الشخصي، كما هو، دون أي ضمان.', 'النصوص مأخوذة من طبعات متاحة للعامة أو مشار إليها: ترجمة الملك جيمس، والكتاب المقدس التايلاندي، والترجمة الصينية الموحدة، والترجمة الإندونيسية القديمة، والقرآن الكريم مع ترجمة بكتال الإنجليزية.', 'لا يتحمل المنشئون أي مسؤولية عن استخدام هذا التطبيق. بمتابعتك فإنك توافق على هذه الشروط.'], agree: 'أوافق', installTitle: 'ثبّت التطبيق لتفعيل الهز', installText: 'لتفعيل الهز وسحب آية بنفسك، يرجى تثبيت التطبيق على جهازك.', installBtn: 'تثبيت التطبيق', agreeInstall: 'أوافق وأثبّت', iosHint: 'على iPhone أو iPad: اضغط زر المشاركة في Safari ثم "إضافة إلى الشاشة الرئيسية".', otherHint: 'على الحاسوب: افتح قائمة المتصفح واختر "تثبيت" أو "إضافة إلى الشاشة الرئيسية"، ثم افتح التطبيق من الشاشة الرئيسية.' }
+};
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function termsAccepted() { return lsGet('ss_terms_accepted') === '1'; }
+function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function installAgreed() { return isStandalone() || lsGet('ss_install_agreed') === '1'; }
+function gateLang() { return (app && app.lang && GATE_TEXT[app.lang]) ? app.lang : 'en'; }
+
+let pendingAfterTerms = null;
+function showTerms(next) {
+    pendingAfterTerms = next || null;
+    const lang = gateLang();
+    const g = GATE_TEXT[lang];
+    const box = document.getElementById('terms-gate');
+    box.dir = lang === 'islamic' ? 'rtl' : 'ltr';
+    document.getElementById('terms-title').textContent = g.termsTitle;
+    document.getElementById('terms-body').innerHTML = g.terms.map(t => '<p></p>').join('');
+    [...document.getElementById('terms-body').children].forEach((p, i) => { p.textContent = g.terms[i]; });
+    document.getElementById('btn-terms-agree').textContent = g.agree;
+    document.getElementById('lang-picker').classList.add('hidden');
+    box.classList.add('show');
+}
+function acceptTerms() {
+    lsSet('ss_terms_accepted', '1');
+    document.getElementById('terms-gate').classList.remove('show');
+    const next = pendingAfterTerms;
+    pendingAfterTerms = null;
+    if (next) next();
+    else document.getElementById('lang-picker').classList.remove('hidden');
+}
+
+let installContinue = null;
+function showInstallGate(next) {
+    installContinue = next || null;
+    const lang = gateLang();
+    const g = GATE_TEXT[lang];
+    const box = document.getElementById('install-gate');
+    box.dir = lang === 'islamic' ? 'rtl' : 'ltr';
+    document.getElementById('install-gate-title').textContent = g.installTitle;
+    document.getElementById('install-gate-text').textContent = g.installText;
+    const btn = document.getElementById('btn-install-agree');
+    const hint = document.getElementById('install-gate-hint');
+    if (deferredInstallPrompt) {
+        btn.textContent = g.installBtn;
+        hint.style.display = 'none';
+    } else {
+        btn.textContent = g.agreeInstall;
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        hint.textContent = isIOS ? g.iosHint : g.otherHint;
+        hint.style.display = 'block';
+    }
+    installBanner.style.display = 'none';
+    box.classList.add('show');
+}
+function unlockInstall() {
+    lsSet('ss_install_agreed', '1');
+    document.getElementById('install-gate').classList.remove('show');
+    const next = installContinue;
+    installContinue = null;
+    if (next) next();
+}
+async function installGateClick() {
+    if (deferredInstallPrompt) {
+        try {
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (outcome === 'accepted') unlockInstall();
+        } catch (e) { /* stay locked */ }
+        return;
+    }
+    unlockInstall();
+}
+// Returns true if drawing is allowed; otherwise shows the install gate.
+function requireInstall(next) {
+    if (installAgreed()) return true;
+    showInstallGate(next);
+    return false;
+}
+
 const app = new ScriptureSticksApplication();
+
+// Open a shared stick directly: /cosmic/?lang=<lang>&stick=<1-200>
+(async function openSharedStick() {
+    const params = new URLSearchParams(window.location.search);
+    const lang = params.get('lang');
+    const raw = params.get('stick') || '';
+    if (!lang || !LANGS[lang] || !/^[0-9]{1,3}$/.test(raw)) return;
+    const n = parseInt(raw, 10);
+    if (n < 1 || n > 200) return;
+    if (!termsAccepted()) {
+        showTerms(() => openSharedStickNow(lang, n));
+        return;
+    }
+    await openSharedStickNow(lang, n);
+})();
+
+async function openSharedStickNow(lang, n) {
+    await app.chooseLanguage(lang);
+    if (app.lang !== lang || n < 1 || n > app.sticks.length) return;
+    app.accessGranted = true;
+    app.enableHoldFallback();
+    document.getElementById('gatekeeper').style.display = 'none';
+    app.isProcessing = true;
+    app.renderScroll(app.sticks[n - 1]);
+}
 </script>
 </body>
 </html>
