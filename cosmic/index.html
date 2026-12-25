@@ -349,14 +349,27 @@
             padding: 0 10px;
         }
 
+        .theme-top {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
         .stick-theme {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #8a6a1f;
+            letter-spacing: 3px;
+            color: #fbf6ea;
+            background: linear-gradient(135deg, #2c4a73 0%, #1f3a5f 100%);
+            border: 2px solid #d9b25a;
+            border-radius: 999px;
+            padding: 7px 20px;
             font-weight: bold;
-            margin-top: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+        }
+
+        .stick-theme:empty {
+            display: none;
         }
 
         .scroll-ref {
@@ -398,6 +411,26 @@
             margin-bottom: 20px;
             text-align: right;
         }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-share {
+            width: 100%;
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--gold);
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            box-shadow: none;
+        }
+
+        .btn-share.copied {
+            background: var(--gold);
+            color: var(--navy);
+        }
     </style>
 </head>
 <body>
@@ -435,9 +468,9 @@
     <div id="scroll-modal">
         <div class="scroll-body">
             <div>
+                <div class="theme-top"><span class="stick-theme" id="stick-theme"></span></div>
                 <div class="scroll-header">
                     <h2>YOUR SCRIPTURE</h2>
-                    <div class="stick-theme" id="stick-theme"></div>
                 </div>
                 <div class="scroll-content" id="scripture-text">
                     Loading scripture...
@@ -450,7 +483,10 @@
                     <div class="reflection-title">Reflection</div>
                     <div class="reflection-text" id="scripture-reflection"></div>
                 </div>
-                <button class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Draw Another Stick</button>
+                <div class="result-actions">
+                    <button class="btn btn-share" id="btn-share" onclick="app.shareStick()">&#8599; Share</button>
+                    <button class="btn" id="btn-return" style="width:100%" onclick="app.resetStage()">Draw Another Stick</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1921,6 +1957,8 @@ class ScriptureSticksApplication {
     }
 
     renderScroll(stick) {
+        this.currentStick = stick;
+        this.resetShareLabel();
         document.getElementById('stick-theme').innerText = stick.theme;
         document.getElementById('scripture-text').innerText = '\u201C' + stick.text + '\u201D';
         document.getElementById('scripture-ref').innerText = '\u2014 ' + stick.ref;
@@ -1931,6 +1969,8 @@ class ScriptureSticksApplication {
     }
 
     resetStage() {
+        this.currentStick = null;
+        this.resetShareLabel();
         const stickUI = document.getElementById('rising-stick');
         stickUI.classList.remove('ejecting');
         stickUI.style.display = 'none';
@@ -1941,6 +1981,73 @@ class ScriptureSticksApplication {
         this.displayUIPrompt("Ready. Shake your device to draw a scripture.");
         // Resume charge loop
         this.startChargeLoop();
+    }
+
+    shareText(stick) {
+        return '\u201C' + stick.text + '\u201D\n\u2014 ' + stick.ref + ' (KJV)\n\nReflection: ' + stick.reflection + '\n\nhttps://marsbase.win/cosmic/';
+    }
+
+    async shareStick() {
+        const stick = this.currentStick;
+        if (!stick) return;
+        const text = this.shareText(stick);
+        if (typeof navigator.share === 'function') {
+            try {
+                await navigator.share({
+                    title: 'Scripture Sticks \u2014 ' + stick.ref,
+                    text: text,
+                    url: 'https://marsbase.win/cosmic/'
+                });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return; // user closed the share sheet
+                // other errors fall through to copying
+            }
+        }
+        const copied = await this.copyText(text);
+        if (copied) this.showCopied();
+    }
+
+    async copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (e) { /* fall back to textarea */ }
+        }
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '0';
+            ta.style.left = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    showCopied() {
+        const btn = document.getElementById('btn-share');
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        clearTimeout(this.shareLabelTimer);
+        this.shareLabelTimer = setTimeout(() => this.resetShareLabel(), 2000);
+    }
+
+    resetShareLabel() {
+        clearTimeout(this.shareLabelTimer);
+        const btn = document.getElementById('btn-share');
+        if (!btn) return;
+        btn.innerHTML = '&#8599; Share';
+        btn.classList.remove('copied');
     }
 
     displayUIPrompt(msg) {
