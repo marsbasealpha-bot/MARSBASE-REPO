@@ -663,7 +663,7 @@ if ('serviceWorker' in navigator) {
         window.location.reload();
     });
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/cosmic/sw.js?v=6', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('/cosmic/sw.js?v=7', { updateViaCache: 'none' })
             .then(reg => reg.update())
             .catch(err => console.warn('SW registration failed:', err));
     });
@@ -707,7 +707,7 @@ const LANGS = {
         keep: 'Keep shaking... {s}s', almost: 'Almost there!', dontStop: "Don't stop \u2014 keep shaking!",
         emerging: 'A stick is emerging...', done: 'Your scripture is ready.',
         footer: 'HOLD FIRM & SHAKE DEVICE DELIBERATELY', your: 'YOUR SCRIPTURE', note: 'King James Version (KJV)',
-        reflection: 'Reflection', share: 'Share', copied: 'Copied!', again: 'Draw Another Stick',
+        reflection: 'Reflection', share: 'Share', copied: 'Copied!', again: 'Draw Another Stick', installDraw: 'Install & Draw Your Own',
         install: '\uD83D\uDCF2 Add <strong>Scripture Sticks</strong> to your home screen for instant access.', installBtn: 'Install',
         loading: 'Loading...', loadError: 'Could not load. Please try again.',
         themes: { Comfort: 'Comfort', Courage: 'Courage', Faith: 'Faith', Forgiveness: 'Forgiveness', Gratitude: 'Gratitude', Guidance: 'Guidance', Hope: 'Hope', Joy: 'Joy', Love: 'Love', Peace: 'Peace', Prayer: 'Prayer', Protection: 'Protection', Strength: 'Strength', Wisdom: 'Wisdom' }
@@ -721,7 +721,7 @@ const LANGS = {
         keep: 'เขย่าต่อ... {s} วินาที', almost: 'เกือบแล้ว!', dontStop: 'อย่าหยุด เขย่าต่อไป!',
         emerging: 'ไม้กำลังขึ้นมา...', done: 'พระคัมภีร์ของคุณพร้อมแล้ว',
         footer: 'ถือให้มั่น แล้วเขย่าอุปกรณ์อย่างตั้งใจ', your: 'พระคัมภีร์ของคุณ', note: 'พระคัมภีร์ภาษาไทย ฉบับเสรีภาพ',
-        reflection: 'ข้อคิด', share: 'แบ่งปัน', copied: 'คัดลอกแล้ว!', again: 'เสี่ยงไม้อีกครั้ง',
+        reflection: 'ข้อคิด', share: 'แบ่งปัน', copied: 'คัดลอกแล้ว!', again: 'เสี่ยงไม้อีกครั้ง', installDraw: 'ติดตั้งแอปเพื่อเสี่ยงไม้ของคุณเอง',
         install: '\uD83D\uDCF2 เพิ่ม <strong>ไม้พระคัมภีร์</strong> ไว้ที่หน้าจอหลักเพื่อเข้าใช้ได้ทันที', installBtn: 'ติดตั้ง',
         loading: 'กำลังโหลด...', loadError: 'โหลดไม่สำเร็จ กรุณาลองอีกครั้ง',
         themes: { Comfort: 'การปลอบโยน', Courage: 'ความกล้าหาญ', Faith: 'ความเชื่อ', Forgiveness: 'การให้อภัย', Gratitude: 'การขอบพระคุณ', Guidance: 'การทรงนำ', Hope: 'ความหวัง', Joy: 'ความชื่นบาน', Love: 'ความรัก', Peace: 'สันติสุข', Prayer: 'การอธิษฐาน', Protection: 'การปกป้อง', Strength: 'กำลัง', Wisdom: 'สติปัญญา' }
@@ -735,7 +735,7 @@ const LANGS = {
         keep: '继续摇动... {s}秒', almost: '快好了！', dontStop: '不要停，继续摇动！',
         emerging: '一支签正在出来...', done: '你的经文已经准备好了。',
         footer: '握稳并用心摇动设备', your: '你的经文', note: '圣经和合本（简体）',
-        reflection: '默想', share: '分享', copied: '已复制！', again: '再抽一支签',
+        reflection: '默想', share: '分享', copied: '已复制！', again: '再抽一支签', installDraw: '安装应用并抽取你的经文签',
         install: '\uD83D\uDCF2 将<strong>圣经签</strong>添加到主屏幕，即可快速打开。', installBtn: '安装',
         loading: '加载中...', loadError: '加载失败，请重试。',
         themes: { Comfort: '安慰', Courage: '勇气', Faith: '信心', Forgiveness: '饶恕', Gratitude: '感恩', Guidance: '引导', Hope: '盼望', Joy: '喜乐', Love: '爱', Peace: '平安', Prayer: '祷告', Protection: '保护', Strength: '力量', Wisdom: '智慧' }
@@ -749,7 +749,7 @@ const LANGS = {
         keep: 'Terus goyangkan... {s} dtk', almost: 'Hampir selesai!', dontStop: 'Jangan berhenti \u2014 terus goyangkan!',
         emerging: 'Sebuah tongkat muncul...', done: 'Ayat Anda sudah siap.',
         footer: 'PEGANG ERAT & GOYANGKAN PERANGKAT DENGAN SENGAJA', your: 'AYAT ANDA', note: 'Alkitab Terjemahan Lama (TL)',
-        reflection: 'Renungan', share: 'Bagikan', copied: 'Tersalin!', again: 'Tarik Tongkat Lagi',
+        reflection: 'Renungan', share: 'Bagikan', copied: 'Tersalin!', again: 'Tarik Tongkat Lagi', installDraw: 'Instal & Tarik Tongkatmu Sendiri',
         install: '\uD83D\uDCF2 Tambahkan <strong>Tongkat Alkitab</strong> ke layar utama untuk akses cepat.', installBtn: 'Pasang',
         loading: 'Memuat...', loadError: 'Gagal memuat. Silakan coba lagi.',
         themes: { Comfort: 'Penghiburan', Courage: 'Keberanian', Faith: 'Iman', Forgiveness: 'Pengampunan', Gratitude: 'Syukur', Guidance: 'Bimbingan', Hope: 'Pengharapan', Joy: 'Sukacita', Love: 'Kasih', Peace: 'Damai Sejahtera', Prayer: 'Doa', Protection: 'Perlindungan', Strength: 'Kekuatan', Wisdom: 'Hikmat' }
@@ -763,7 +763,7 @@ const LANGS = {
         keep: 'واصل الهز... {s} ث', almost: 'أوشكت!', dontStop: 'لا تتوقف — واصل الهز!',
         emerging: 'يخرج عود...', done: 'آيتك جاهزة.',
         footer: 'أمسك جيدًا وهز الجهاز بقصد', your: 'آيتك', note: 'القرآن الكريم — ترجمة محمد مارمادوك بكتال (الإنجليزية)',
-        reflection: 'تأمل', share: 'مشاركة', copied: 'تم النسخ!', again: 'اسحب آية أخرى',
+        reflection: 'تأمل', share: 'مشاركة', copied: 'تم النسخ!', again: 'اسحب آية أخرى', installDraw: 'ثبّت التطبيق واسحب آيتك',
         install: '\uD83D\uDCF2 أضف <strong>آيات مباركة</strong> إلى الشاشة الرئيسية للوصول السريع.', installBtn: 'تثبيت',
         loading: 'جارٍ التحميل...', loadError: 'تعذر التحميل. حاول مرة أخرى.',
         themes: { Comfort: 'الطمأنينة', Courage: 'الشجاعة', Faith: 'الإيمان', Forgiveness: 'المغفرة', Gratitude: 'الشكر', Guidance: 'الهداية', Hope: 'الرجاء', Joy: 'الفرح', Love: 'المحبة', Peace: 'السلام', Prayer: 'الدعاء', Protection: 'الحفظ', Strength: 'القوة', Wisdom: 'الحكمة' }
@@ -1025,11 +1025,24 @@ class ScriptureSticksApplication {
         document.getElementById('scripture-reflection').innerText = stick.reflection;
 
         document.getElementById('scroll-modal').classList.add('active');
+        this.updateCardButtons();
         this.setPrompt('done');
     }
 
+    updateCardButtons() {
+        const share = document.getElementById('btn-share');
+        const ret = document.getElementById('btn-return');
+        if (!installAgreed()) {
+            share.style.display = 'none';
+            ret.textContent = this.ui.installDraw || 'Install & Draw Your Own';
+        } else {
+            share.style.display = '';
+            ret.textContent = this.ui.again;
+        }
+    }
+
     resetStage() {
-        const wasShared = this.currentStick !== null;
+        const hadCard = this.currentStick !== null;
         this.currentStick = null;
         this.resetShareLabel();
         const stickUI = document.getElementById('rising-stick');
@@ -1040,20 +1053,30 @@ class ScriptureSticksApplication {
         this.lastFrameTime = null;
         this.isProcessing = false;
         this.setPrompt('ready');
-        if (wasShared && !this.switchingLang && !installAgreed()) {
+        if (this.switchingLang) {
+            this.startChargeLoop();
+            return;
+        }
+        if (hadCard && !installAgreed()) {
             this.isProcessing = true;
-            showInstallGate(() => {
-                this.isProcessing = false;
-                if (!this.accessGranted) {
-                    document.getElementById('gatekeeper').style.display = 'flex';
-                    return;
-                }
-                this.lastFrameTime = null;
-                this.startChargeLoop();
-            });
+            showInstallGate(() => this.enterCupAfterUnlock());
+            return;
+        }
+        if (!this.accessGranted) {
+            document.getElementById('gatekeeper').style.display = 'flex';
             return;
         }
         // Resume charge loop
+        this.startChargeLoop();
+    }
+
+    enterCupAfterUnlock() {
+        this.isProcessing = false;
+        if (!this.accessGranted) {
+            document.getElementById('gatekeeper').style.display = 'flex';
+            return;
+        }
+        this.lastFrameTime = null;
         this.startChargeLoop();
     }
 
@@ -1229,7 +1252,8 @@ function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
 function installAgreed() { return isStandalone() || lsGet('ss_install_agreed') === '1'; }
-function gateLang() { return (app && app.lang && GATE_TEXT[app.lang]) ? app.lang : 'en'; }
+let termsLangHint = null;
+function gateLang() { if (app && app.lang && GATE_TEXT[app.lang]) return app.lang; if (termsLangHint && GATE_TEXT[termsLangHint]) return termsLangHint; return 'en'; }
 
 let pendingAfterTerms = null;
 function showTerms(next) {
@@ -1314,6 +1338,7 @@ const app = new ScriptureSticksApplication();
     const n = parseInt(raw, 10);
     if (n < 1 || n > 200) return;
     if (!termsAccepted()) {
+        termsLangHint = lang;
         showTerms(() => openSharedStickNow(lang, n));
         return;
     }
@@ -1323,7 +1348,6 @@ const app = new ScriptureSticksApplication();
 async function openSharedStickNow(lang, n) {
     await app.chooseLanguage(lang);
     if (app.lang !== lang || n < 1 || n > app.sticks.length) return;
-    app.accessGranted = true;
     app.enableHoldFallback();
     document.getElementById('gatekeeper').style.display = 'none';
     app.isProcessing = true;
