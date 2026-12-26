@@ -663,7 +663,7 @@ if ('serviceWorker' in navigator) {
         window.location.reload();
     });
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/cosmic/sw.js?v=7', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('/cosmic/sw.js?v=8', { updateViaCache: 'none' })
             .then(reg => reg.update())
             .catch(err => console.warn('SW registration failed:', err));
     });
@@ -1088,7 +1088,7 @@ class ScriptureSticksApplication {
 
     shareUrl(stick) {
         const idx = this.sticks.indexOf(stick) + 1;
-        return 'https://marsbase.win/cosmic/?lang=' + encodeURIComponent(this.lang || 'en') + '&stick=' + idx;
+        return 'https://marsbase.win/cosmic/?stick=' + idx;
     }
 
     async shareStick(event) {
@@ -1200,6 +1200,17 @@ class ScriptureSticksApplication {
         this.promptVars = null;
         this.applyLanguageUI();
         document.getElementById('lang-picker').classList.add('hidden');
+        if (pendingSharedStick) {
+            const n = pendingSharedStick;
+            pendingSharedStick = null;
+            if (!termsAccepted()) {
+                this.isProcessing = true;
+                showTerms(() => openSharedStickNow(n));
+                return;
+            }
+            openSharedStickNow(n);
+            return;
+        }
         if (!termsAccepted()) {
             this.isProcessing = true;
             showTerms(() => this.enterAfterLanguage());
@@ -1329,25 +1340,21 @@ function requireInstall(next) {
 
 const app = new ScriptureSticksApplication();
 
-// Open a shared stick directly: /cosmic/?lang=<lang>&stick=<1-200>
-(async function openSharedStick() {
-    const params = new URLSearchParams(window.location.search);
-    const lang = params.get('lang');
-    const raw = params.get('stick') || '';
-    if (!lang || !LANGS[lang] || !/^[0-9]{1,3}$/.test(raw)) return;
+// Shared link: /cosmic/?stick=<1-200> (older links may also include &lang=, which is ignored).
+// The recipient always chooses their own language first.
+let pendingSharedStick = null;
+(function captureSharedStick() {
+    const raw = new URLSearchParams(window.location.search).get('stick') || '';
+    if (!/^[0-9]{1,3}$/.test(raw)) return;
     const n = parseInt(raw, 10);
     if (n < 1 || n > 200) return;
-    if (!termsAccepted()) {
-        termsLangHint = lang;
-        showTerms(() => openSharedStickNow(lang, n));
-        return;
-    }
-    await openSharedStickNow(lang, n);
+    pendingSharedStick = n;
+    document.getElementById('terms-gate').classList.remove('show');
+    document.getElementById('lang-picker').classList.remove('hidden');
 })();
 
-async function openSharedStickNow(lang, n) {
-    await app.chooseLanguage(lang);
-    if (app.lang !== lang || n < 1 || n > app.sticks.length) return;
+function openSharedStickNow(n) {
+    if (!app.lang || !app.sticks || n < 1 || n > app.sticks.length) return;
     app.enableHoldFallback();
     document.getElementById('gatekeeper').style.display = 'none';
     app.isProcessing = true;
